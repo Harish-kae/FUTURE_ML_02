@@ -1,0 +1,503 @@
+{
+  "dataset": "shreyabatra6/it-ticket-triage",
+  "model_configuration": {
+    "vectorizer": {
+      "type": "TfidfVectorizer",
+      "lowercase": true,
+      "stop_words": "english",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 10000
+    },
+    "classifier": {
+      "type": "LogisticRegression",
+      "max_iter": 1000,
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "category_input": "subject + body",
+    "priority_input": "body only"
+  },
+  "validation_metrics": {
+    "category": {
+      "model": {
+        "accuracy": 0.9518716577540107,
+        "macro_f1": 0.9548979362066227,
+        "weighted_f1": 0.9514732455660702,
+        "classification_report": {
+          "Access/Accounts": {
+            "precision": 0.9538461538461539,
+            "recall": 0.96875,
+            "f1-score": 0.9612403100775194,
+            "support": 64.0
+          },
+          "Email": {
+            "precision": 1.0,
+            "recall": 0.9473684210526315,
+            "f1-score": 0.972972972972973,
+            "support": 38.0
+          },
+          "Hardware": {
+            "precision": 0.9629629629629629,
+            "recall": 0.9629629629629629,
+            "f1-score": 0.9629629629629629,
+            "support": 54.0
+          },
+          "Network": {
+            "precision": 0.9629629629629629,
+            "recall": 0.8524590163934426,
+            "f1-score": 0.9043478260869565,
+            "support": 61.0
+          },
+          "Other": {
+            "precision": 0.9285714285714286,
+            "recall": 1.0,
+            "f1-score": 0.9629629629629629,
+            "support": 26.0
+          },
+          "Printer": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 34.0
+          },
+          "Security": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9,
+            "f1-score": 0.9310344827586207,
+            "support": 30.0
+          },
+          "Software": {
+            "precision": 0.8933333333333333,
+            "recall": 1.0,
+            "f1-score": 0.9436619718309859,
+            "support": 67.0
+          },
+          "accuracy": 0.9518716577540107,
+          "macro avg": {
+            "precision": 0.9582453194953194,
+            "recall": 0.9539425500511296,
+            "f1-score": 0.9548979362066227,
+            "support": 374.0
+          },
+          "weighted avg": {
+            "precision": 0.9537744825980121,
+            "recall": 0.9518716577540107,
+            "f1-score": 0.9514732455660702,
+            "support": 374.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            36,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            52,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            52,
+            0,
+            0,
+            0,
+            8
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            26,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            34,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            27,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            67
+          ]
+        ],
+        "labels": [
+          "Access/Accounts",
+          "Email",
+          "Hardware",
+          "Network",
+          "Other",
+          "Printer",
+          "Security",
+          "Software"
+        ]
+      },
+      "majority_class": "Software",
+      "majority_baseline": {
+        "accuracy": 0.17914438502673796,
+        "macro_f1": 0.03798185941043084,
+        "weighted_f1": 0.054433894770029224,
+        "classification_report": {
+          "Access/Accounts": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 64.0
+          },
+          "Email": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 38.0
+          },
+          "Hardware": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 54.0
+          },
+          "Network": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 61.0
+          },
+          "Other": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 26.0
+          },
+          "Printer": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 34.0
+          },
+          "Security": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 30.0
+          },
+          "Software": {
+            "precision": 0.17914438502673796,
+            "recall": 1.0,
+            "f1-score": 0.30385487528344673,
+            "support": 67.0
+          },
+          "accuracy": 0.17914438502673796,
+          "macro avg": {
+            "precision": 0.022393048128342245,
+            "recall": 0.125,
+            "f1-score": 0.03798185941043084,
+            "support": 374.0
+          },
+          "weighted avg": {
+            "precision": 0.032092710686608135,
+            "recall": 0.17914438502673796,
+            "f1-score": 0.054433894770029224,
+            "support": 374.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            64
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            54
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            61
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            30
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            67
+          ]
+        ],
+        "labels": [
+          "Access/Accounts",
+          "Email",
+          "Hardware",
+          "Network",
+          "Other",
+          "Printer",
+          "Security",
+          "Software"
+        ]
+      }
+    },
+    "priority": {
+      "model": {
+        "accuracy": 0.6978609625668449,
+        "macro_f1": 0.6912961141694942,
+        "weighted_f1": 0.7029333044151859,
+        "classification_report": {
+          "Critical": {
+            "precision": 0.7272727272727273,
+            "recall": 0.631578947368421,
+            "f1-score": 0.676056338028169,
+            "support": 38.0
+          },
+          "High": {
+            "precision": 0.7222222222222222,
+            "recall": 0.7289719626168224,
+            "f1-score": 0.7255813953488373,
+            "support": 107.0
+          },
+          "Low": {
+            "precision": 0.5333333333333333,
+            "recall": 0.7441860465116279,
+            "f1-score": 0.6213592233009708,
+            "support": 86.0
+          },
+          "Medium": {
+            "precision": 0.8407079646017699,
+            "recall": 0.6643356643356644,
+            "f1-score": 0.7421875,
+            "support": 143.0
+          },
+          "accuracy": 0.6978609625668449,
+          "macro avg": {
+            "precision": 0.7058840618575131,
+            "recall": 0.692268155208134,
+            "f1-score": 0.6912961141694942,
+            "support": 374.0
+          },
+          "weighted avg": {
+            "precision": 0.7246044037937465,
+            "recall": 0.6978609625668449,
+            "f1-score": 0.7029333044151859,
+            "support": 374.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            24,
+            11,
+            2,
+            1
+          ],
+          [
+            7,
+            78,
+            17,
+            5
+          ],
+          [
+            2,
+            8,
+            64,
+            12
+          ],
+          [
+            0,
+            11,
+            37,
+            95
+          ]
+        ],
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ]
+      },
+      "majority_class": "Medium",
+      "majority_baseline": {
+        "accuracy": 0.38235294117647056,
+        "macro_f1": 0.13829787234042554,
+        "weighted_f1": 0.21151439299123906,
+        "classification_report": {
+          "Critical": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 38.0
+          },
+          "High": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 107.0
+          },
+          "Low": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 86.0
+          },
+          "Medium": {
+            "precision": 0.38235294117647056,
+            "recall": 1.0,
+            "f1-score": 0.5531914893617021,
+            "support": 143.0
+          },
+          "accuracy": 0.38235294117647056,
+          "macro avg": {
+            "precision": 0.09558823529411764,
+            "recall": 0.25,
+            "f1-score": 0.13829787234042554,
+            "support": 374.0
+          },
+          "weighted avg": {
+            "precision": 0.14619377162629757,
+            "recall": 0.38235294117647056,
+            "f1-score": 0.21151439299123906,
+            "support": 374.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            107
+          ],
+          [
+            0,
+            0,
+            0,
+            86
+          ],
+          [
+            0,
+            0,
+            0,
+            143
+          ]
+        ],
+        "labels": [
+          "Critical",
+          "High",
+          "Low",
+          "Medium"
+        ]
+      }
+    }
+  }
+}
